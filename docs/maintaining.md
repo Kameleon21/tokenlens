@@ -26,7 +26,10 @@ repository transfers or changes to access and workflows.
 
 - `main` requires pull requests, an up-to-date branch, resolved review threads,
   and successful GitHub Actions checks: `test`, `release-snapshot`,
-  `preferences-platforms (macos-latest)`, and `preferences-platforms (windows-latest)`.
+  `preferences-platforms (macos-15-intel)`, and `preferences-platforms (windows-latest)`.
+  The macOS check runs on the Intel image while GitHub's Apple Silicon runners
+  are short of capacity; when it returns to `macos-latest`, rename the required
+  check in the branch protection settings in the same change.
 - The rules apply to administrators. Force pushes and deletion of `main` are blocked.
 - Required approving reviews is zero while there is one maintainer: GitHub does
   not allow an author to approve their own PR. Contributors have no write access;
