@@ -5,6 +5,8 @@ User-visible changes are recorded here. Versions follow the conventions in
 
 ## Unreleased
 
+## [0.7.3] - 2026-12-29
+
 ### Security
 
 - Build with Go 1.26.12 instead of 1.26.0, picking up the standard library security fixes released since, including fixes to TLS certificate checking and URL parsing used when downloading prices. Installing from source now needs Go 1.26.12 or newer; with Go's default `GOTOOLCHAIN=auto`, older Go versions download it automatically.
@@ -156,3 +158,5 @@ User-visible changes are recorded here. Versions follow the conventions in
 [0.7.1]: https://github.com/Kameleon21/tokenlens/releases/tag/v0.7.1
 
 [0.7.2]: https://github.com/Kameleon21/tokenlens/releases/tag/v0.7.2
+
+[0.7.3]: https://github.com/Kameleon21/tokenlens/releases/tag/v0.7.3
