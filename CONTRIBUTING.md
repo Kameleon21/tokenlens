@@ -31,7 +31,7 @@ go run . --demo
 make check
 ```
 
-`make check` also runs a pinned staticcheck through `go run`, which downloads it on first use. Run `gofmt` on Go files you change. Normal tests use synthetic fixtures and local HTTP test servers; they must not require personal logs, credentials, Bun, or an external service. Live integration tests are opt-in.
+`make check` also runs a pinned staticcheck through `go run`, which downloads it on first use. `make vuln` runs a pinned govulncheck the same way and reports known vulnerabilities in the Go standard library and dependencies; CI runs it as a separate job, so a newly published advisory can fail a pull request that did not cause it. The usual fix is to raise the Go version or the affected dependency in `go.mod`. Run `gofmt` on Go files you change. Normal tests use synthetic fixtures and local HTTP test servers; they must not require personal logs, credentials, Bun, or an external service. Live integration tests are opt-in.
 
 ## Pull requests
 
