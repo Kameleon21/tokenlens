@@ -1,5 +1,9 @@
 name: Checks
-on: [push, pull_request]
+# Pull requests already run every job, so pushes only need checking on main.
+on:
+  push:
+    branches: [main]
+  pull_request:
 permissions:
   contents: read
 jobs:
@@ -44,7 +48,11 @@ jobs:
   preferences-platforms:
     strategy:
       matrix:
-        os: [macos-latest, windows-latest]
+        # GitHub's Apple Silicon runners (macos-latest) are short of capacity:
+        # jobs are cancelled after 15 minutes in the queue without starting.
+        # The Intel image has a separate pool. Return to macos-latest when the
+        # shortage ends, and rename the required check on main to match.
+        os: [macos-15-intel, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
